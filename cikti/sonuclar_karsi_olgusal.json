@@ -1,0 +1,901 @@
+{
+ "veri": {
+  "n_saat": 17544,
+  "baslangic": "2023-01-01 00:00:00",
+  "bitis": "2024-12-31 23:00:00",
+  "eksik": 0,
+  "sifir": 0,
+  "ort_MWh": 38019.3,
+  "min_MWh": 19595.4,
+  "min_zaman": "2023-04-22 06:00:00",
+  "maks_MWh": 57772.4,
+  "maks_zaman": "2024-07-23 14:00:00",
+  "yil_toplam_TWh": {
+   "2023": 324.32,
+   "2024": 342.69
+  },
+  "n_normal_gun": 657,
+  "n_ozel_gun": 46,
+  "n_deprem_gun": 28
+ },
+ "model_A_uyum": {
+  "saatlik_MAPE": 3.22,
+  "gunluk_MAPE": 2.93,
+  "gunluk_sapma_p2_5": -6.92,
+  "gunluk_sapma_p97_5": 8.8,
+  "gunluk_sapma_std": 3.81
+ },
+ "deprem": {
+  "haftalar": [
+   {
+    "hafta": 1,
+    "bas": "2023-02-06",
+    "bit": "2023-02-10",
+    "sapma_A": -4.34,
+    "sapma_B": -6.04,
+    "plaseboA_n": 87,
+    "plaseboA_p2_5": -6.9,
+    "plaseboA_p97_5": 8.35,
+    "plaseboA_p_deger": 0.193,
+    "plaseboB_n": 56,
+    "plaseboB_p2_5": -7.69,
+    "plaseboB_p97_5": 9.34,
+    "plaseboB_p_deger": 0.14,
+    "gercek_GWh": 4345.9,
+    "A_GWh": 4543.2,
+    "B_GWh": 4625.1
+   },
+   {
+    "hafta": 2,
+    "bas": "2023-02-13",
+    "bit": "2023-02-17",
+    "sapma_A": -0.85,
+    "sapma_B": -2.41,
+    "plaseboA_n": 87,
+    "plaseboA_p2_5": -6.9,
+    "plaseboA_p97_5": 8.35,
+    "plaseboA_p_deger": 0.807,
+    "plaseboB_n": 51,
+    "plaseboB_p2_5": -10.33,
+    "plaseboB_p97_5": 8.75,
+    "plaseboB_p_deger": 0.558,
+    "gercek_GWh": 4513.5,
+    "A_GWh": 4552.3,
+    "B_GWh": 4625.1
+   },
+   {
+    "hafta": 3,
+    "bas": "2023-02-20",
+    "bit": "2023-02-24",
+    "sapma_A": -3.72,
+    "sapma_B": -6.19,
+    "plaseboA_n": 87,
+    "plaseboA_p2_5": -6.9,
+    "plaseboA_p97_5": 8.35,
+    "plaseboA_p_deger": 0.261,
+    "plaseboB_n": 49,
+    "plaseboB_p2_5": -12.96,
+    "plaseboB_p97_5": 11.97,
+    "plaseboB_p_deger": 0.38,
+    "gercek_GWh": 4338.9,
+    "A_GWh": 4506.6,
+    "B_GWh": 4625.1
+   },
+   {
+    "hafta": 4,
+    "bas": "2023-02-27",
+    "bit": "2023-03-03",
+    "sapma_A": -1.59,
+    "sapma_B": -7.04,
+    "plaseboA_n": 87,
+    "plaseboA_p2_5": -6.9,
+    "plaseboA_p97_5": 8.35,
+    "plaseboA_p_deger": 0.636,
+    "plaseboB_n": 47,
+    "plaseboB_p2_5": -15.32,
+    "plaseboB_p97_5": 17.94,
+    "plaseboB_p_deger": 0.479,
+    "gercek_GWh": 4299.5,
+    "A_GWh": 4369.0,
+    "B_GWh": 4625.1
+   }
+  ],
+  "gunluk": [
+   {
+    "tarih": "2023-02-06",
+    "hg": 0,
+    "gercek_GWh": 837.2,
+    "sapma_A": -6.87,
+    "sapma_B": -6.79
+   },
+   {
+    "tarih": "2023-02-07",
+    "hg": 1,
+    "gercek_GWh": 857.7,
+    "sapma_A": -6.0,
+    "sapma_B": -7.63
+   },
+   {
+    "tarih": "2023-02-08",
+    "hg": 2,
+    "gercek_GWh": 880.5,
+    "sapma_A": -3.67,
+    "sapma_B": -6.22
+   },
+   {
+    "tarih": "2023-02-09",
+    "hg": 3,
+    "gercek_GWh": 888.3,
+    "sapma_A": -2.61,
+    "sapma_B": -4.55
+   },
+   {
+    "tarih": "2023-02-10",
+    "hg": 4,
+    "gercek_GWh": 882.3,
+    "sapma_A": -2.58,
+    "sapma_B": -5.0
+   },
+   {
+    "tarih": "2023-02-11",
+    "hg": 5,
+    "gercek_GWh": 833.5,
+    "sapma_A": -3.97,
+    "sapma_B": -5.98
+   },
+   {
+    "tarih": "2023-02-12",
+    "hg": 6,
+    "gercek_GWh": 747.7,
+    "sapma_A": -3.57,
+    "sapma_B": -6.34
+   },
+   {
+    "tarih": "2023-02-13",
+    "hg": 0,
+    "gercek_GWh": 879.1,
+    "sapma_A": -1.1,
+    "sapma_B": -2.12
+   },
+   {
+    "tarih": "2023-02-14",
+    "hg": 1,
+    "gercek_GWh": 905.0,
+    "sapma_A": -0.9,
+    "sapma_B": -2.54
+   },
+   {
+    "tarih": "2023-02-15",
+    "hg": 2,
+    "gercek_GWh": 917.5,
+    "sapma_A": 0.02,
+    "sapma_B": -2.27
+   },
+   {
+    "tarih": "2023-02-16",
+    "hg": 3,
+    "gercek_GWh": 913.8,
+    "sapma_A": -0.33,
+    "sapma_B": -1.81
+   },
+   {
+    "tarih": "2023-02-17",
+    "hg": 4,
+    "gercek_GWh": 898.0,
+    "sapma_A": -1.96,
+    "sapma_B": -3.31
+   },
+   {
+    "tarih": "2023-02-18",
+    "hg": 5,
+    "gercek_GWh": 839.2,
+    "sapma_A": -4.71,
+    "sapma_B": -5.34
+   },
+   {
+    "tarih": "2023-02-19",
+    "hg": 6,
+    "gercek_GWh": 744.6,
+    "sapma_A": -5.14,
+    "sapma_B": -6.72
+   },
+   {
+    "tarih": "2023-02-20",
+    "hg": 0,
+    "gercek_GWh": 862.5,
+    "sapma_A": -3.49,
+    "sapma_B": -3.97
+   },
+   {
+    "tarih": "2023-02-21",
+    "hg": 1,
+    "gercek_GWh": 868.4,
+    "sapma_A": -5.05,
+    "sapma_B": -6.49
+   },
+   {
+    "tarih": "2023-02-22",
+    "hg": 2,
+    "gercek_GWh": 868.8,
+    "sapma_A": -4.7,
+    "sapma_B": -7.47
+   },
+   {
+    "tarih": "2023-02-23",
+    "hg": 3,
+    "gercek_GWh": 871.6,
+    "sapma_A": -3.36,
+    "sapma_B": -6.35
+   },
+   {
+    "tarih": "2023-02-24",
+    "hg": 4,
+    "gercek_GWh": 867.7,
+    "sapma_A": -1.95,
+    "sapma_B": -6.58
+   },
+   {
+    "tarih": "2023-02-25",
+    "hg": 5,
+    "gercek_GWh": 824.9,
+    "sapma_A": -3.5,
+    "sapma_B": -6.95
+   },
+   {
+    "tarih": "2023-02-26",
+    "hg": 6,
+    "gercek_GWh": 734.6,
+    "sapma_A": -3.59,
+    "sapma_B": -7.97
+   },
+   {
+    "tarih": "2023-02-27",
+    "hg": 0,
+    "gercek_GWh": 838.3,
+    "sapma_A": -2.82,
+    "sapma_B": -6.66
+   },
+   {
+    "tarih": "2023-02-28",
+    "hg": 1,
+    "gercek_GWh": 862.6,
+    "sapma_A": -2.34,
+    "sapma_B": -7.1
+   },
+   {
+    "tarih": "2023-03-01",
+    "hg": 2,
+    "gercek_GWh": 864.0,
+    "sapma_A": -1.52,
+    "sapma_B": -7.97
+   },
+   {
+    "tarih": "2023-03-02",
+    "hg": 3,
+    "gercek_GWh": 870.9,
+    "sapma_A": -0.84,
+    "sapma_B": -6.43
+   },
+   {
+    "tarih": "2023-03-03",
+    "hg": 4,
+    "gercek_GWh": 863.6,
+    "sapma_A": -0.44,
+    "sapma_B": -7.02
+   },
+   {
+    "tarih": "2023-03-04",
+    "hg": 5,
+    "gercek_GWh": 830.8,
+    "sapma_A": -0.92,
+    "sapma_B": -6.28
+   },
+   {
+    "tarih": "2023-03-05",
+    "hg": 6,
+    "gercek_GWh": 751.4,
+    "sapma_A": -0.6,
+    "sapma_B": -5.87
+   }
+  ],
+  "ilk_hafta_ici_gun_sapma_A_aralik": [
+   -6.87,
+   -2.58
+  ],
+  "ilk_hafta_ici_gun_sapma_B_aralik": [
+   -7.63,
+   -4.55
+  ],
+  "ham_onceki_hafta_ici_ort_GWh": 940.8,
+  "ham_ilk_hafta_gunluk_dusus": {
+   "2023-02-06": -11.02,
+   "2023-02-07": -8.84,
+   "2023-02-08": -6.41,
+   "2023-02-09": -5.59,
+   "2023-02-10": -6.22
+  },
+  "onceki_hafta_sapma_A_gunluk": [
+   1.24,
+   2.19,
+   4.44,
+   3.74,
+   3.87
+  ],
+  "onceki_hafta_sapma_A": 3.09,
+  "ham_ilk_hafta_ort_dusus": -7.61,
+  "toplam_acik_A_GWh": -686.8,
+  "toplam_acik_B_GWh": -1434.8,
+  "6subat_saatlik_sapma_ref4pzt": [
+   2.45,
+   2.87,
+   3.08,
+   2.78,
+   -5.38,
+   -8.14,
+   -8.04,
+   -10.31,
+   -11.6,
+   -10.07,
+   -7.91,
+   -6.49,
+   -4.4,
+   -6.01,
+   -7.29,
+   -6.47,
+   -7.08,
+   -10.56,
+   -12.23,
+   -11.42,
+   -11.07,
+   -10.42,
+   -10.48,
+   -10.9
+  ],
+  "6subat_saat0_3_ort": 2.8,
+  "6subat_saat5_12_ort": -8.37,
+  "6subat_saat14_23_ort": -9.79,
+  "6subat_en_buyuk_dusus": {
+   "saat": 18,
+   "sapma": -12.23
+  },
+  "6subat_ref_pazartesiler": [
+   "2023-01-30",
+   "2023-01-23",
+   "2023-01-16",
+   "2023-01-09"
+  ],
+  "gun_ici_kirilma": {
+   "delta_6subat": -11.79,
+   "plasebo_n": 456,
+   "plasebo_p0_5": -6.88,
+   "plasebo_p2_5": -5.19,
+   "plasebo_p97_5": 3.85,
+   "plasebo_min": -8.27,
+   "p_deger_tek_yon": 0.0022,
+   "sira": 0
+  }
+ },
+ "bayram": {
+  "Ramazan 2023": {
+   "pencere": [
+    "2023-04-20",
+    "2023-04-23"
+   ],
+   "gun_sayisi": 4,
+   "on_donem_normal": true,
+   "resmi_gun_sapma_A_ort": -25.67,
+   "resmi_gun_sapma_B_ort": -27.78,
+   "en_dusuk_gun": "2023-04-21",
+   "en_dusuk_sapma_A": -30.97,
+   "pencere_acik_A_GWh": -746.7,
+   "pencere_acik_B_GWh": -861.9,
+   "gunluk": [
+    {
+     "tarih": "2023-04-20",
+     "hg": 3,
+     "gercek_GWh": 668.8,
+     "sapma_A": -17.98,
+     "sapma_B": -22.43,
+     "etiket": "arife"
+    },
+    {
+     "tarih": "2023-04-21",
+     "hg": 4,
+     "gercek_GWh": 565.0,
+     "sapma_A": -30.97,
+     "sapma_B": -33.98,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2023-04-22",
+     "hg": 5,
+     "gercek_GWh": 568.3,
+     "sapma_A": -28.69,
+     "sapma_B": -30.36,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2023-04-23",
+     "hg": 6,
+     "gercek_GWh": 604.5,
+     "sapma_A": -16.32,
+     "sapma_B": -17.69,
+     "etiket": "resmi"
+    }
+   ]
+  },
+  "Kurban 2023": {
+   "pencere": [
+    "2023-06-24",
+    "2023-07-02"
+   ],
+   "gun_sayisi": 9,
+   "on_donem_normal": true,
+   "resmi_gun_sapma_A_ort": -27.9,
+   "resmi_gun_sapma_B_ort": -23.25,
+   "en_dusuk_gun": "2023-06-28",
+   "en_dusuk_sapma_A": -32.45,
+   "pencere_acik_A_GWh": -1420.8,
+   "pencere_acik_B_GWh": -907.5,
+   "gunluk": [
+    {
+     "tarih": "2023-06-24",
+     "hg": 5,
+     "gercek_GWh": 873.7,
+     "sapma_A": -1.88,
+     "sapma_B": 3.91,
+     "etiket": "hafta sonu"
+    },
+    {
+     "tarih": "2023-06-25",
+     "hg": 6,
+     "gercek_GWh": 808.0,
+     "sapma_A": 1.59,
+     "sapma_B": 6.59,
+     "etiket": "hafta sonu"
+    },
+    {
+     "tarih": "2023-06-26",
+     "hg": 0,
+     "gercek_GWh": 815.3,
+     "sapma_A": -12.17,
+     "sapma_B": -5.2,
+     "etiket": "idari"
+    },
+    {
+     "tarih": "2023-06-27",
+     "hg": 1,
+     "gercek_GWh": 745.5,
+     "sapma_A": -21.52,
+     "sapma_B": -14.34,
+     "etiket": "arife"
+    },
+    {
+     "tarih": "2023-06-28",
+     "hg": 2,
+     "gercek_GWh": 643.1,
+     "sapma_A": -32.45,
+     "sapma_B": -27.6,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2023-06-29",
+     "hg": 3,
+     "gercek_GWh": 661.5,
+     "sapma_A": -30.78,
+     "sapma_B": -26.4,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2023-06-30",
+     "hg": 4,
+     "gercek_GWh": 690.8,
+     "sapma_A": -27.24,
+     "sapma_B": -22.98,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2023-07-01",
+     "hg": 5,
+     "gercek_GWh": 709.8,
+     "sapma_A": -20.67,
+     "sapma_B": -15.59,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2023-07-02",
+     "hg": 6,
+     "gercek_GWh": 757.0,
+     "sapma_A": -6.52,
+     "sapma_B": -0.14,
+     "etiket": "hafta sonu"
+    }
+   ]
+  },
+  "Ramazan 2024": {
+   "pencere": [
+    "2024-04-06",
+    "2024-04-14"
+   ],
+   "gun_sayisi": 9,
+   "on_donem_normal": true,
+   "resmi_gun_sapma_A_ort": -33.39,
+   "resmi_gun_sapma_B_ort": -33.93,
+   "en_dusuk_gun": "2024-04-11",
+   "en_dusuk_sapma_A": -34.57,
+   "pencere_acik_A_GWh": -1446.1,
+   "pencere_acik_B_GWh": -1559.7,
+   "gunluk": [
+    {
+     "tarih": "2024-04-06",
+     "hg": 5,
+     "gercek_GWh": 820.9,
+     "sapma_A": -1.82,
+     "sapma_B": -4.68,
+     "etiket": "hafta sonu"
+    },
+    {
+     "tarih": "2024-04-07",
+     "hg": 6,
+     "gercek_GWh": 753.4,
+     "sapma_A": 0.12,
+     "sapma_B": 0.09,
+     "etiket": "hafta sonu"
+    },
+    {
+     "tarih": "2024-04-08",
+     "hg": 0,
+     "gercek_GWh": 754.4,
+     "sapma_A": -11.16,
+     "sapma_B": -13.03,
+     "etiket": "idari"
+    },
+    {
+     "tarih": "2024-04-09",
+     "hg": 1,
+     "gercek_GWh": 675.4,
+     "sapma_A": -22.86,
+     "sapma_B": -23.79,
+     "etiket": "arife"
+    },
+    {
+     "tarih": "2024-04-10",
+     "hg": 2,
+     "gercek_GWh": 571.9,
+     "sapma_A": -34.47,
+     "sapma_B": -35.28,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-04-11",
+     "hg": 3,
+     "gercek_GWh": 570.8,
+     "sapma_A": -34.57,
+     "sapma_B": -35.03,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-04-12",
+     "hg": 4,
+     "gercek_GWh": 594.0,
+     "sapma_A": -31.1,
+     "sapma_B": -31.42,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-04-13",
+     "hg": 5,
+     "gercek_GWh": 643.5,
+     "sapma_A": -22.57,
+     "sapma_B": -25.28,
+     "etiket": "hafta sonu"
+    },
+    {
+     "tarih": "2024-04-14",
+     "hg": 6,
+     "gercek_GWh": 666.1,
+     "sapma_A": -10.57,
+     "sapma_B": -11.51,
+     "etiket": "hafta sonu"
+    }
+   ]
+  },
+  "Kurban 2024": {
+   "pencere": [
+    "2024-06-15",
+    "2024-06-23"
+   ],
+   "gun_sayisi": 9,
+   "on_donem_normal": true,
+   "resmi_gun_sapma_A_ort": -27.09,
+   "resmi_gun_sapma_B_ort": -23.61,
+   "en_dusuk_gun": "2024-06-17",
+   "en_dusuk_sapma_A": -30.92,
+   "pencere_acik_A_GWh": -1599.2,
+   "pencere_acik_B_GWh": -1150.5,
+   "gunluk": [
+    {
+     "tarih": "2024-06-15",
+     "hg": 5,
+     "gercek_GWh": 826.7,
+     "sapma_A": -17.51,
+     "sapma_B": -9.77,
+     "etiket": "arife"
+    },
+    {
+     "tarih": "2024-06-16",
+     "hg": 6,
+     "gercek_GWh": 699.4,
+     "sapma_A": -21.26,
+     "sapma_B": -15.57,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-06-17",
+     "hg": 0,
+     "gercek_GWh": 715.1,
+     "sapma_A": -30.92,
+     "sapma_B": -25.86,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-06-18",
+     "hg": 1,
+     "gercek_GWh": 748.8,
+     "sapma_A": -29.33,
+     "sapma_B": -26.68,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-06-19",
+     "hg": 2,
+     "gercek_GWh": 785.9,
+     "sapma_A": -25.99,
+     "sapma_B": -24.9,
+     "etiket": "resmi"
+    },
+    {
+     "tarih": "2024-06-20",
+     "hg": 3,
+     "gercek_GWh": 915.2,
+     "sapma_A": -13.93,
+     "sapma_B": -14.14,
+     "etiket": "idari"
+    },
+    {
+     "tarih": "2024-06-21",
+     "hg": 4,
+     "gercek_GWh": 959.7,
+     "sapma_A": -8.77,
+     "sapma_B": -7.9,
+     "etiket": "idari"
+    },
+    {
+     "tarih": "2024-06-22",
+     "hg": 5,
+     "gercek_GWh": 945.9,
+     "sapma_A": -6.26,
+     "sapma_B": 3.23,
+     "etiket": "hafta sonu"
+    },
+    {
+     "tarih": "2024-06-23",
+     "hg": 6,
+     "gercek_GWh": 882.1,
+     "sapma_A": -2.72,
+     "sapma_B": 6.49,
+     "etiket": "hafta sonu"
+    }
+   ]
+  }
+ },
+ "tek_gun_tatil": [
+  {
+   "tarih": "2023-01-01",
+   "ad": "Yılbaşı",
+   "hg": 6,
+   "sapma_A": -6.82
+  },
+  {
+   "tarih": "2023-05-01",
+   "ad": "1 Mayıs",
+   "hg": 0,
+   "sapma_A": -8.76
+  },
+  {
+   "tarih": "2023-05-19",
+   "ad": "19 Mayıs",
+   "hg": 4,
+   "sapma_A": -4.79
+  },
+  {
+   "tarih": "2023-07-15",
+   "ad": "15 Temmuz",
+   "hg": 5,
+   "sapma_A": -3.16
+  },
+  {
+   "tarih": "2023-08-30",
+   "ad": "30 Ağustos",
+   "hg": 2,
+   "sapma_A": -6.14
+  },
+  {
+   "tarih": "2023-10-29",
+   "ad": "29 Ekim",
+   "hg": 6,
+   "sapma_A": -2.65
+  },
+  {
+   "tarih": "2024-01-01",
+   "ad": "Yılbaşı",
+   "hg": 0,
+   "sapma_A": -14.42
+  },
+  {
+   "tarih": "2024-04-23",
+   "ad": "23 Nisan",
+   "hg": 1,
+   "sapma_A": -4.57
+  },
+  {
+   "tarih": "2024-05-01",
+   "ad": "1 Mayıs",
+   "hg": 2,
+   "sapma_A": -5.81
+  },
+  {
+   "tarih": "2024-05-19",
+   "ad": "19 Mayıs",
+   "hg": 6,
+   "sapma_A": 0.55
+  },
+  {
+   "tarih": "2024-07-15",
+   "ad": "15 Temmuz",
+   "hg": 0,
+   "sapma_A": -9.45
+  },
+  {
+   "tarih": "2024-08-30",
+   "ad": "30 Ağustos",
+   "hg": 4,
+   "sapma_A": -7.42
+  },
+  {
+   "tarih": "2024-10-29",
+   "ad": "29 Ekim",
+   "hg": 1,
+   "sapma_A": -11.41
+  }
+ ],
+ "tek_gun_ozet": {
+  "hafta_ici_ort": -8.09,
+  "n_hafta_ici": 9,
+  "hafta_sonu_ort": -3.02,
+  "n_hafta_sonu": 4
+ },
+ "arife": [
+  {
+   "tarih": "2023-04-20",
+   "hg": 3,
+   "sapma_A": -17.98
+  },
+  {
+   "tarih": "2023-06-27",
+   "hg": 1,
+   "sapma_A": -21.52
+  },
+  {
+   "tarih": "2023-10-28",
+   "hg": 5,
+   "sapma_A": -3.15
+  },
+  {
+   "tarih": "2024-04-09",
+   "hg": 1,
+   "sapma_A": -22.86
+  },
+  {
+   "tarih": "2024-06-15",
+   "hg": 5,
+   "sapma_A": -17.51
+  },
+  {
+   "tarih": "2024-10-28",
+   "hg": 0,
+   "sapma_A": -7.65
+  }
+ ],
+ "en_dusuk": {
+  "2023": {
+   "gunluk_min_tarih": "2023-04-21",
+   "gunluk_min_GWh": 565.0,
+   "gunluk_en_dusuk5": [
+    [
+     "2023-04-21",
+     565.0
+    ],
+    [
+     "2023-04-22",
+     568.3
+    ],
+    [
+     "2023-04-23",
+     604.5
+    ],
+    [
+     "2023-06-28",
+     643.1
+    ],
+    [
+     "2023-06-29",
+     661.5
+    ]
+   ],
+   "saatlik_min_zaman": "2023-04-22 06:00:00",
+   "saatlik_min_MWh": 19595.4,
+   "yil_ort_gunluk_GWh": 888.6
+  },
+  "2024": {
+   "gunluk_min_tarih": "2024-04-11",
+   "gunluk_min_GWh": 570.8,
+   "gunluk_en_dusuk5": [
+    [
+     "2024-04-11",
+     570.8
+    ],
+    [
+     "2024-04-10",
+     571.9
+    ],
+    [
+     "2024-04-12",
+     594.0
+    ],
+    [
+     "2024-04-13",
+     643.5
+    ],
+    [
+     "2024-04-14",
+     666.1
+    ]
+   ],
+   "saatlik_min_zaman": "2024-04-11 07:00:00",
+   "saatlik_min_MWh": 20062.4,
+   "yil_ort_gunluk_GWh": 936.3
+  }
+ },
+ "profil": {
+  "normal_hafta_ici": {
+   "tepe_saat": 11,
+   "dip_saat": 5,
+   "tepe_dip_orani": 1.388
+  },
+  "normal_pazar": {
+   "tepe_saat": 20,
+   "dip_saat": 7,
+   "tepe_dip_orani": 1.313
+  },
+  "bayram_resmi": {
+   "tepe_saat": 20,
+   "dip_saat": 6,
+   "tepe_dip_orani": 1.388
+  },
+  "bayram_hafta_ici_gun_sayisi": 10,
+  "kor_bayramHI_pazar": 0.965,
+  "kor_bayramHI_haftaici": 0.761,
+  "bayramHI_tepe_saat": 20,
+  "kor_bayram_pazar": 0.965,
+  "kor_bayram_haftaici": 0.761,
+  "bayram_pazar_L1": 2.3,
+  "haftaici_pazar_L1": 7.2
+ },
+ "plasebo_A": {
+  "n": 87,
+  "p2_5": -6.9,
+  "p97_5": 8.35,
+  "std": 3.53
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "kaynak": "EPDK Electricity Market Sector Report 2022, Tablo 1.14 (faturalanan tüketim)",
+ "il_sayisi": 11,
+ "il_MWh": {
+  "KAHRAMANMARAŞ": 4174372.81,
+  "HATAY": 4911931.67,
+  "GAZİANTEP": 8738321.93,
+  "MALATYA": 1684832.33,
+  "ADIYAMAN": 1263321.82,
+  "OSMANİYE": 3858035.63,
+  "ADANA": 7798063.15,
+  "DİYARBAKIR": 3205428.1,
+  "KİLİS": 522792.72,
+  "ŞANLIURFA": 6511634.64,
+  "ELAZIĞ": 1198931.19
+ },
+ "il_pay_yuzde": {
+  "KAHRAMANMARAŞ": 1.65,
+  "HATAY": 1.94,
+  "GAZİANTEP": 3.45,
+  "MALATYA": 0.66,
+  "ADIYAMAN": 0.5,
+  "OSMANİYE": 1.52,
+  "ADANA": 3.07,
+  "DİYARBAKIR": 1.26,
+  "KİLİS": 0.21,
+  "ŞANLIURFA": 2.57,
+  "ELAZIĞ": 0.47
+ },
+ "bolge_toplam_TWh": 43.87,
+ "turkiye_toplam_TWh": 253.62,
+ "bolge_pay_yuzde": 17.3
+}

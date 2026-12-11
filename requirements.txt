@@ -1,0 +1,6 @@
+pandas==3.0.5
+numpy==2.5.3
+lightgbm==4.7.0
+scipy==1.18.1
+matplotlib==3.11.2
+python-docx

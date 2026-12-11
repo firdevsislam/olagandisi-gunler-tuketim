@@ -1,0 +1,277 @@
+{
+ "duyarlilik": {
+  "temel": {
+   "ramazan2024_A": -33.39,
+   "deprem1_A": -4.34,
+   "plaseboA_p2_5": -6.9,
+   "plaseboA_p97_5": 8.35,
+   "deprem1_A_aralik_icinde": true,
+   "deprem1_A_p": 0.193,
+   "plaseboA_n": 87
+  },
+  "agac_300": {
+   "ramazan2024_A": -33.4,
+   "deprem1_A": -4.42,
+   "plaseboA_p2_5": -6.91,
+   "plaseboA_p97_5": 8.37,
+   "deprem1_A_aralik_icinde": true,
+   "deprem1_A_p": 0.182,
+   "plaseboA_n": 87
+  },
+  "agac_1200": {
+   "ramazan2024_A": -33.38,
+   "deprem1_A": -4.31,
+   "plaseboA_p2_5": -6.91,
+   "plaseboA_p97_5": 8.31,
+   "deprem1_A_aralik_icinde": true,
+   "deprem1_A_p": 0.193,
+   "plaseboA_n": 87
+  },
+  "yaprak_31": {
+   "ramazan2024_A": -33.6,
+   "deprem1_A": -4.48,
+   "plaseboA_p2_5": -6.65,
+   "plaseboA_p97_5": 6.23,
+   "deprem1_A_aralik_icinde": true,
+   "deprem1_A_p": 0.17,
+   "plaseboA_n": 87
+  },
+  "yaprak_127": {
+   "ramazan2024_A": -33.19,
+   "deprem1_A": -4.12,
+   "plaseboA_p2_5": -7.74,
+   "plaseboA_p97_5": 8.61,
+   "deprem1_A_aralik_icinde": true,
+   "deprem1_A_p": 0.227,
+   "plaseboA_n": 87
+  },
+  "B_on_14": {
+   "deprem1_B": -6.04,
+   "plaseboB_n": 56,
+   "plaseboB_p2_5": -7.69,
+   "plaseboB_p97_5": 9.34,
+   "deprem1_B_aralik_icinde": true,
+   "deprem1_B_p": 0.14
+  },
+  "B_on_21": {
+   "deprem1_B": -5.47,
+   "plaseboB_n": 44,
+   "plaseboB_p2_5": -8.7,
+   "plaseboB_p97_5": 7.21,
+   "deprem1_B_aralik_icinde": true,
+   "deprem1_B_p": 0.222
+  },
+  "B_on_28": {
+   "deprem1_B": -5.66,
+   "plaseboB_n": 33,
+   "plaseboB_p2_5": -9.1,
+   "plaseboB_p97_5": 5.76,
+   "deprem1_B_aralik_icinde": true,
+   "deprem1_B_p": 0.176
+  },
+  "delta_ref_3": {
+   "delta": -11.56,
+   "plasebo_n": 503,
+   "plasebo_min": -8.53,
+   "tum_plasebolardan_kucuk": true,
+   "p_tek_yon": 0.002
+  },
+  "delta_ref_4": {
+   "delta": -11.79,
+   "plasebo_n": 456,
+   "plasebo_min": -8.27,
+   "tum_plasebolardan_kucuk": true,
+   "p_tek_yon": 0.0022
+  },
+  "delta_ref_6": {
+   "delta": -11.43,
+   "plasebo_n": 372,
+   "plasebo_min": -8.62,
+   "tum_plasebolardan_kucuk": true,
+   "p_tek_yon": 0.0027
+  }
+ },
+ "temel_02_ile_ayni": true,
+ "kis_plasebo_A": {
+  "n": 21,
+  "p2_5": -2.5,
+  "p97_5": 3.3,
+  "ilk_hafta_aralik_icinde": false,
+  "ilk_hafta_p": 0.045,
+  "pazartesiler": [
+   "2023-01-02",
+   "2023-01-09",
+   "2023-01-16",
+   "2023-01-23",
+   "2023-01-30",
+   "2023-12-04",
+   "2023-12-11",
+   "2023-12-18",
+   "2023-12-25",
+   "2024-01-08",
+   "2024-01-15",
+   "2024-01-22",
+   "2024-01-29",
+   "2024-02-05",
+   "2024-02-12",
+   "2024-02-19",
+   "2024-02-26",
+   "2024-12-02",
+   "2024-12-09",
+   "2024-12-16",
+   "2024-12-23"
+  ],
+  "haftalar": [
+   {
+    "hafta": 1,
+    "sapma_A": -4.34,
+    "aralik_icinde": false,
+    "p": 0.045
+   },
+   {
+    "hafta": 2,
+    "sapma_A": -0.85,
+    "aralik_icinde": true,
+    "p": 0.818
+   },
+   {
+    "hafta": 3,
+    "sapma_A": -3.72,
+    "aralik_icinde": false,
+    "p": 0.045
+   },
+   {
+    "hafta": 4,
+    "sapma_A": -1.59,
+    "aralik_icinde": true,
+    "p": 0.591
+   }
+  ]
+ },
+ "kis_plasebo_B": [
+  {
+   "hafta": 1,
+   "sapma_B": -6.04,
+   "n": 17,
+   "p2_5": -4.87,
+   "p97_5": 3.5,
+   "aralik_icinde": false,
+   "p": 0.056
+  },
+  {
+   "hafta": 2,
+   "sapma_B": -2.41,
+   "n": 15,
+   "p2_5": -4.59,
+   "p97_5": 3.86,
+   "aralik_icinde": true,
+   "p": 0.562
+  },
+  {
+   "hafta": 3,
+   "sapma_B": -6.19,
+   "n": 13,
+   "p2_5": -5.18,
+   "p97_5": 4.65,
+   "aralik_icinde": false,
+   "p": 0.071
+  },
+  {
+   "hafta": 4,
+   "sapma_B": -7.04,
+   "n": 11,
+   "p2_5": -6.73,
+   "p97_5": 5.34,
+   "aralik_icinde": false,
+   "p": 0.167
+  }
+ ],
+ "ters_cevirme_ilk_hafta": {
+  "A": [
+   -12.69,
+   2.56
+  ],
+  "B": [
+   -15.38,
+   1.65
+  ],
+  "aciklama": "etki = gözlenen sapma - normal dalgalanma; %95 plasebo aralığı ters çevrilerek bulunan, verinin uyumlu olduğu etki aralığı (yüzde)"
+ },
+ "6subat_saat5_23_ort": -8.99,
+ "F1_en_buyuk_100": {
+  "ay_dagilimi": {
+   "2": 4,
+   "6": 7,
+   "7": 88,
+   "12": 1
+  },
+  "gun_sayisi": 13,
+  "en_cok_gun": [
+   [
+    "2024-07-09",
+    16
+   ],
+   [
+    "2024-07-16",
+    15
+   ],
+   [
+    "2024-07-23",
+    12
+   ],
+   [
+    "2024-07-08",
+    9
+   ],
+   [
+    "2024-07-10",
+    9
+   ],
+   [
+    "2024-07-30",
+    8
+   ],
+   [
+    "2024-07-18",
+    8
+   ],
+   [
+    "2024-07-19",
+    7
+   ],
+   [
+    "2024-06-04",
+    7
+   ],
+   [
+    "2024-07-24",
+    4
+   ],
+   [
+    "2024-02-06",
+    2
+   ],
+   [
+    "2024-02-12",
+    2
+   ]
+  ],
+  "haftanin_gunu": {
+   "0": 12,
+   "1": 60,
+   "2": 13,
+   "3": 8,
+   "4": 7
+  },
+  "hata_karesi_payi_yuzde": 19.6,
+  "F0_ayni_saatlerde_ort_mutlak_hata": 2724.0,
+  "F1_ayni_saatlerde_ort_mutlak_hata": 7169.0,
+  "F1_RMSE_ilk100_haric": 1775.0,
+  "F0_RMSE_ilk100_haric": 1865.0
+ },
+ "haziran2024_egitimdeki_bayramlar": [
+  "Ramazan 2023",
+  "Kurban 2023",
+  "Ramazan 2024"
+ ]
+}
