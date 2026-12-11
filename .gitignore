@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+veri/*.csv
+veri/2023_Aylik_Veriler/
+veri/*.docx
+sekil/
+.DS_Store
