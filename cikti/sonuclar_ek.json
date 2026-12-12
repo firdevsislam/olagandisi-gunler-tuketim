@@ -148,6 +148,61 @@
    }
   ]
  },
+ "mevsim_plasebo_A": {
+  "Kış (aralık–şubat)": {
+   "n": 21,
+   "std": 1.81,
+   "en_dusuk": -2.7,
+   "en_yuksek": 3.51
+  },
+  "İlkbahar": {
+   "n": 20,
+   "std": 4.14,
+   "en_dusuk": -10.85,
+   "en_yuksek": 6.37
+  },
+  "Yaz": {
+   "n": 21,
+   "std": 3.69,
+   "en_dusuk": -3.91,
+   "en_yuksek": 10.06
+  },
+  "Sonbahar": {
+   "n": 25,
+   "std": 3.73,
+   "en_dusuk": -6.95,
+   "en_yuksek": 8.68
+  }
+ },
+ "genis_kis_plasebo_A": {
+  "kasim_mart": {
+   "n": 37,
+   "p_haftalar": [
+    0.053,
+    0.842,
+    0.105,
+    0.658
+   ]
+  },
+  "ekim_mart": {
+   "n": 45,
+   "p_haftalar": [
+    0.043,
+    0.761,
+    0.087,
+    0.565
+   ]
+  }
+ },
+ "plasebo_gecikme1_korelasyon": {
+  "tum_plasebo_haftalari": 0.48,
+  "ardisik_cift_sayisi": 73
+ },
+ "kis_plasebo_kis_donemleri": {
+  "2022-2023": 5,
+  "2023-2024": 12,
+  "2024-2025": 4
+ },
  "kis_plasebo_B": [
   {
    "hafta": 1,

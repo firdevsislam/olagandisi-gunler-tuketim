@@ -141,7 +141,7 @@ deprem["ilk_hafta_ici_gun_sapma_A_aralik"] = [round(float(wd.loc[:"2023-02-10"].
                                               round(float(wd.loc[:"2023-02-10"].sapma_A.max()) * 100, 2)]
 deprem["ilk_hafta_ici_gun_sapma_B_aralik"] = [round(float(wd.loc[:"2023-02-10"].sapma_B.min()) * 100, 2),
                                               round(float(wd.loc[:"2023-02-10"].sapma_B.max()) * 100, 2)]
-# Ham karşılaştırma (kullanıcının ön gözlemi): önceki hafta içi ortalaması vs ilk hafta içi
+# Ham karşılaştırma: önceki hafta içi ortalaması ile depremden sonraki ilk hafta içi
 onceki = G.loc["2023-01-30":"2023-02-03"].gercek.mean()
 ilk = G.loc["2023-02-06":"2023-02-10"].gercek
 deprem["ham_onceki_hafta_ici_ort_GWh"] = round(float(onceki) / 1e3, 1)
@@ -150,7 +150,7 @@ ow = G.loc["2023-01-30":"2023-02-03"]
 deprem["onceki_hafta_sapma_A_gunluk"] = [round(float(v) * 100, 2) for v in ow.sapma_A]
 deprem["onceki_hafta_sapma_A"] = round(float(ow.gercek.sum() / ow.A.sum() - 1) * 100, 2)
 deprem["ham_ilk_hafta_ort_dusus"] =round(float(ilk.mean() / onceki - 1) * 100, 2)
-# Toplam enerji açığı (28 gün)
+# Toplam tüketim azalması (28 gün)
 deprem["toplam_acik_A_GWh"] = round(float((dep_gun.gercek - dep_gun.A).sum()) / 1e3, 1)
 deprem["toplam_acik_B_GWh"] = round(float((dep_gun.gercek - dep_gun.B).sum()) / 1e3, 1)
 # Saatlik: 6 Şubat günü, önceki 4 normal Pazartesi ortalamasına göre
@@ -165,7 +165,7 @@ deprem["6subat_saat5_12_ort"] = round(float(s6[5:13].mean()) * 100, 2)
 deprem["6subat_saat14_23_ort"] = round(float(s6[14:24].mean()) * 100, 2)
 deprem["6subat_en_buyuk_dusus"] = dict(saat=int(np.argmin(s6)), sapma=round(float(s6.min()) * 100, 2))
 deprem["6subat_ref_pazartesiler"] = [str(m.date()) for m in mon]
-# Gün içi kırılma testi: Δ = ort(sapma, saat 5-23) - ort(sapma, saat 0-3); referans: önceki 4 aynı haftagünü.
+# Gün içi kırılma testi: Δ = ort(sapma, saat 5-23) - ort(sapma, saat 0-3); referans: haftanın aynı gününe denk gelen önceki 4 gün.
 # Günlük düzeyi (hava, mevsim) büyük ölçüde ortadan kaldırır; plasebo: tüm normal günler.
 H = d.Tuketim.values.reshape(-1, 24)
 gunler = G.index
@@ -225,7 +225,7 @@ R["tek_gun_ozet"] = dict(hafta_ici_ort=round(float(t[t.hg < 5].sapma_A.mean()), 
 R["arife"] = [dict(tarih=str(i.date()), hg=int(r.hg), sapma_A=round(float(r.sapma_A) * 100, 2))
               for i, r in G[G.arife == 1].iterrows()]
 
-# ---------- Ön gözlem kontrolü: en düşük tüketim ----------
+# ---------- En düşük tüketim günleri ----------
 gt = G.gercek
 R["en_dusuk"] = {}
 for yil in (2023, 2024):

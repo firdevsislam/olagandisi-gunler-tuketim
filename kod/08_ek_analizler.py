@@ -1,4 +1,4 @@
-"""08 - Danışman notlarının (10.12.2026) gerektirdiği ek hesaplar.
+"""08 - Ek analizler: kış plasebosu, duyarlılık ve hata ayrıştırması.
 
 Kullanım: python 08_ek_analizler.py <veri.csv> <cikti_klasoru>
 1. Kış haftalarıyla (aralık-şubat) sınırlı plasebo, Yöntem A.
@@ -180,6 +180,27 @@ for h in K["deprem"]["haftalar"]:
     s = h["sapma_A"] / 100
     R["kis_plasebo_A"]["haftalar"].append(dict(hafta=h["hafta"], sapma_A=h["sapma_A"],
         aralik_icinde=bool(np.quantile(plK, .025) <= s <= np.quantile(plK, .975)), p=round(p_deger(plK, s), 3)))
+# ---- Mevsimlere göre plasebo dağılımı ve genişletilmiş kış tanımları ----
+PLA = pd.Series({p: hafta(G0, p)[0] for p in G0.index[G0.hg == 0] if hafta(G0, p)[1]}).sort_index()
+MEVSIM = {"Kış (aralık–şubat)": [12, 1, 2], "İlkbahar": [3, 4, 5], "Yaz": [6, 7, 8], "Sonbahar": [9, 10, 11]}
+R["mevsim_plasebo_A"] = {ad: dict(n=int(PLA.index.month.isin(ay).sum()),
+                                  std=round(float(PLA[PLA.index.month.isin(ay)].std()) * 100, 2),
+                                  en_dusuk=round(float(PLA[PLA.index.month.isin(ay)].min()) * 100, 2),
+                                  en_yuksek=round(float(PLA[PLA.index.month.isin(ay)].max()) * 100, 2))
+                         for ad, ay in MEVSIM.items()}
+R["genis_kis_plasebo_A"] = {}
+for ad, ay in (("kasim_mart", [11, 12, 1, 2, 3]), ("ekim_mart", [10, 11, 12, 1, 2, 3])):
+    x = PLA[PLA.index.month.isin(ay)].values
+    R["genis_kis_plasebo_A"][ad] = dict(n=int(len(x)), p_haftalar=[round(p_deger(x, h["sapma_A"] / 100), 3)
+                                                                    for h in K["deprem"]["haftalar"]])
+_ardisik = PLA.index.to_series().diff().dt.days.values == 7
+R["plasebo_gecikme1_korelasyon"] = dict(
+    tum_plasebo_haftalari=round(float(np.corrcoef(PLA.values[:-1][_ardisik[1:]], PLA.values[1:][_ardisik[1:]])[0, 1]), 2),
+    ardisik_cift_sayisi=int(_ardisik[1:].sum()))
+_kis = PLA[PLA.index.month.isin([12, 1, 2])]
+_kis_donem = [f"{t.year if t.month == 12 else t.year - 1}-{t.year + 1 if t.month == 12 else t.year}" for t in _kis.index]
+R["kis_plasebo_kis_donemleri"] = {k: _kis_donem.count(k) for k in sorted(set(_kis_donem))}
+
 R["kis_plasebo_B"] = []
 for k in range(4):
     depk, plBK = sonuc_B(14, k, aylar={12, 1, 2})

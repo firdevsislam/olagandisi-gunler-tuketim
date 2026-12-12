@@ -34,7 +34,7 @@ R["ham_karsilastirma"] = dict(ham_dosya=len(dosyalar), ham_satir=int(len(ham)), 
                               hamda_olup_analizde_olmayan=int(len(ham.index.difference(y.index))),
                               max_mutlak_fark_MWh=round(float(fark.max()), 4), farkli_saat_0_01=int((fark > 0.01).sum()))
 
-# 3) Aykırı değer taraması: aynı saat-haftagünü için 4 haftalık hareketli medyandan sapma
+# 3) Aykırı değer taraması: aynı saat ve haftanın günü için 4 haftalık hareketli medyandan sapma
 d = df.copy(); d["saat"] = d.index.hour; d["hg"] = d.index.dayofweek
 med = d.groupby(["hg", "saat"]).Tuketim.transform(lambda s: s.rolling(9, center=True, min_periods=5).median())
 oran = d.Tuketim / med - 1

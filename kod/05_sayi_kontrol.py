@@ -1,6 +1,11 @@
 """05 - Bildiride geçen her sayının JSON çıktılarıyla otomatik karşılaştırılması.
 Kullanım: python 05_sayi_kontrol.py <cikti_klasoru>
 Her satır: (bildirideki değer, JSON'dan hesaplanan değer, açıklama). Fark varsa HATA basar.
+
+Tolerans: LightGBM'in sürümü ve işlemci mimarisi sonuçları çok az değiştirebilir (ör. 4.6.0/arm64 ile 4.7.0/x86-64
+arasında en çok 0,1 yüzde puan). Bu yüzden ondalıklı değerler toleransla karşılaştırılır:
+yüzde ve puan cinsinden değerlerde 0,15; MWh (RMSE) ve GWh toplamlarında 5. Sayımlar, tarihler ve
+evet/hayır kontrolleri birebir karşılaştırılır. Tolerans içinde kalan farklar ayrıca listelenir.
 """
 import sys, os, json
 C = sys.argv[1] if len(sys.argv) > 1 else "cikti"
@@ -94,7 +99,7 @@ K += [([45.6, 30.6, 23.8], [T["F1_F2_iyilesme_payi_%"][k] for k in ("ozel_sonras
       (True, max(T["Kurban 2024 F2 gunluk MAPE"], key=T["Kurban 2024 F2 gunluk MAPE"].get) in ("2024-06-17", "2024-06-18", "2024-06-19"),
        "Kurban 2024 en büyük F2 hatası bayram 2.-4. gününde"),
       (True, T["gruplar_saat"]["ozel_sonrasi"] > T["gruplar_saat"]["ozel"], "özel sonrası saatler özel günlerden fazla")]
-# ---- Danışman notları (10.12.2026) sonrası eklenen değerler ----
+# ---- Revizyonda eklenen değerler ----
 Y, KA, KB, F = E["duyarlilik"], E["kis_plasebo_A"], E["kis_plasebo_B"], E["F1_en_buyuk_100"]
 K += [(0.0022, D["gun_ici_kirilma"]["p_deger_tek_yon"], "p = 1/457"), (round(1 / 457, 4), D["gun_ici_kirilma"]["p_deger_tek_yon"], "1/457"),
       ([21, -2.50, 3.30, False, 0.045], [KA["n"], KA["p2_5"], KA["p97_5"], KA["ilk_hafta_aralik_icinde"], KA["ilk_hafta_p"]], "kış plasebo A"),
@@ -121,9 +126,52 @@ K += [(17.3, round(B2["bolge_pay_yuzde"], 1), "11 ilin 2022 tüketim payı"), (1
 import pandas as pd
 _t = pd.read_csv(os.path.join(C, "F1_normal_en_buyuk_100.csv"))
 K += [(96, int((_t.Tuketim > _t.F1).sum()), "100 saatin 96'sında eksik tahmin")]
-hata = 0
+TOL_YUZDE, TOL_ENERJI = 0.15, 5.0
+ENERJI_INT = ("Tablo 3", "F1 en büyük 100 saat")  # bu satırlardaki tam sayılar MWh cinsinden RMSE değerleridir
+
+
+def karsilastir(b, g, ad):
+    """(eşit mi, tolerans kullanıldı mı) döndürür."""
+    if isinstance(b, (list, tuple)):
+        if not isinstance(g, (list, tuple)) or len(b) != len(g):
+            return False, False
+        r = [karsilastir(x, y, ad) for x, y in zip(b, g)]
+        return all(x for x, _ in r), any(t for _, t in r)
+    if isinstance(b, bool) or isinstance(g, bool) or isinstance(b, str):
+        return b == g, False
+    if isinstance(b, (int, float)) and isinstance(g, (int, float)):
+        if b == g:
+            return True, False
+        if isinstance(b, float):
+            tol = TOL_YUZDE if abs(b) < 100 else TOL_ENERJI
+        elif any(k in ad for k in ENERJI_INT) and abs(b) >= 100:
+            tol = TOL_ENERJI
+        else:
+            return False, False
+        return abs(b - g) <= tol + 1e-9, True
+    return b == g, False
+
+# ---- 2. tur revizyonunda eklenen değerler ----
+MP, GK = E["mevsim_plasebo_A"], E["genis_kis_plasebo_A"]
+_diger = [MP[m]["std"] for m in ("İlkbahar", "Yaz", "Sonbahar")]
+_ham, _dA, _dB = D["ham_ilk_hafta_ort_dusus"], H[1]["sapma_A"], H[1]["sapma_B"]
+K += [(1.81, MP["Kış (aralık–şubat)"]["std"], "kış plasebo std"),
+      ([3.7, 4.1], [round(min(_diger), 1), round(max(_diger), 1)], "diğer mevsimler std aralığı"),
+      ([37, 0.053, 0.105], [GK["kasim_mart"]["n"], GK["kasim_mart"]["p_haftalar"][0], GK["kasim_mart"]["p_haftalar"][2]], "kasım–mart plasebo"),
+      ([45, 0.043, 0.087], [GK["ekim_mart"]["n"], GK["ekim_mart"]["p_haftalar"][0], GK["ekim_mart"]["p_haftalar"][2]], "ekim–mart plasebo"),
+      (0.48, E["plasebo_gecikme1_korelasyon"]["tum_plasebo_haftalari"], "plasebo gecikme-1 korelasyonu"),
+      ([1.3, 1.8], [round(_ham / _dB, 1), round(_ham / _dA, 1)], "ham / karşı-olgusal oranı"),
+      ]
+
+
+hata, tolerans = 0, []
 for beklenen, gercek, ad in K:
-    if beklenen != gercek and not (isinstance(beklenen, float) and isinstance(gercek, (int, float)) and abs(beklenen - gercek) < 1e-9):
+    esit, tol = karsilastir(beklenen, gercek, ad)
+    if not esit:
         hata += 1
         print("HATA:", ad, "bildiri:", beklenen, "kod:", gercek)
-print(f"{len(K)} kontrol, {hata} hata")
+    elif tol:
+        tolerans.append(f"{ad}: bildiri {beklenen}, kod {gercek}")
+for t in tolerans:
+    print("tolerans içinde:", t)
+print(f"{len(K)} kontrol, {hata} hata, {len(tolerans)} kontrol tolerans içinde farklı")

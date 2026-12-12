@@ -21,9 +21,9 @@ plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.righ
 
 
 def kaydet(fig, ad):
-    """Her şekli vektörel PDF (LaTeX için) ve PNG (önizleme/belge için) olarak kaydeder."""
-    for uz in ("pdf", "png"):
-        fig.savefig(os.path.join(SEK, f"{ad}.{uz}"))
+    """Her şekli vektörel PDF (LaTeX için) ve 600 dpi PNG (Word için) olarak kaydeder."""
+    fig.savefig(os.path.join(SEK, f"{ad}.pdf"))
+    fig.savefig(os.path.join(SEK, f"{ad}.png"), dpi=600)  # Word sürümü için 600 dpi
     plt.close(fig)
 from matplotlib.ticker import FuncFormatter
 def tr_sayi(x, _=None):

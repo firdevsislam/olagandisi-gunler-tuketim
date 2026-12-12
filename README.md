@@ -10,7 +10,7 @@ Bildirideki her sayı `cikti/*.json` dosyalarından gelir; `kod/05_sayi_kontrol.
 
 ## Veri
 
-Veri dosyaları depoda yer almaz; aşağıdaki kaynaklardan indirilip `veri/` klasörüne konmalıdır.
+Veri dosyaları depoda yer almaz; aşağıdaki kaynaklardan indirilip `veri/` klasörüne konmalıdır (klasör depoda boş durur).
 
 | Dosya | Kaynak | İndirme tarihi |
 |---|---|---|
@@ -25,17 +25,20 @@ Veri dosyaları depoda yer almaz; aşağıdaki kaynaklardan indirilip `veri/` kl
 
     python -m pip install -r requirements.txt
 
+Test ortamı: Linux x86-64, Python 3.13.18, `requirements.txt` içindeki sürümler (pandas 3.0.5, numpy 2.5.3, LightGBM 4.7.0, scipy 1.18.1, matplotlib 3.11.2, python-docx 1.2.0).
+Başka bir işletim sistemi, işlemci mimarisi (ör. Apple Silicon/arm64) veya LightGBM sürümünde model çıktıları ondalığın son basamaklarında farklılaşabilir. Bu nedenle `05_sayi_kontrol.py` toleranslı karşılaştırma yapar: yüzde değerlerinde 0,15 puan, RMSE'de 5 MWh, GWh toplamlarında 5 GWh. Gözlem sayıları, tarihler ve evet/hayır sonuçları birebir aranır. Tolerans içinde kalan farklar ayrıca listelenir.
+
 ## Çalıştırma sırası
 
     python kod/06_veri_kontrol.py  veri/tuketim_2023_2024_saatlik.csv veri/ham cikti/veri_kontrol.json
     python kod/02_karsi_olgusal.py veri/tuketim_2023_2024_saatlik.csv cikti   # Yöntem A ve B, plasebo, deprem, bayram, profil
     python kod/03_tahmin.py        veri/tuketim_2023_2024_saatlik.csv cikti   # 2024 gün öncesi tahmin deneyi (F0, F1, F2), DM testi
-    python kod/08_ek_analizler.py  veri/tuketim_2023_2024_saatlik.csv cikti   # kış plasebosu, ters çevirme aralığı, duyarlılık (~7 dk)
+    python kod/08_ek_analizler.py  veri/tuketim_2023_2024_saatlik.csv cikti   # kış ve mevsim plaseboları, ters çevirme aralığı, duyarlılık (~7 dk)
     python kod/09_bolge_payi.py    veri/epdk_2022_sector_report_en.docx cikti # 11 ilin 2022 tüketim payı
     python kod/04_sekiller.py      veri/tuketim_2023_2024_saatlik.csv cikti sekil
-    python kod/05_sayi_kontrol.py  cikti                                      # bildirideki 144 değeri JSON çıktılarıyla karşılaştırır
+    python kod/05_sayi_kontrol.py  cikti                                      # bildirideki 150 değeri JSON çıktılarıyla karşılaştırır
 
-`kod/07_metin_sayi_tarama.py`, bildirinin LaTeX metnindeki tüm sayıları JSON çıktılarıyla tarar (LaTeX dosyası bu depoda yoktur).
+`kod/07_metin_sayi_tarama.py`, bildiri metnindeki tüm sayıları JSON çıktılarıyla tarar (bildiri metni bu depoda yoktur).
 
 | Betik | Ne yapar |
 |---|---|
@@ -46,14 +49,14 @@ Veri dosyaları depoda yer almaz; aşağıdaki kaynaklardan indirilip `veri/` kl
 | `05_sayi_kontrol.py` | Bildirideki sayıların JSON çıktılarıyla otomatik karşılaştırılması |
 | `06_veri_kontrol.py` | Veri temizliği ve ham dosyalarla birebir karşılaştırma |
 | `07_metin_sayi_tarama.py` | LaTeX metnindeki sayıların taranması |
-| `08_ek_analizler.py` | Kış plasebosu, plasebo ters çevirme aralığı, duyarlılık analizi, F1'in en büyük hataları |
+| `08_ek_analizler.py` | Kış plasebosu, mevsimlere göre plasebo dağılımı, genişletilmiş kış tanımları (kasım–mart, ekim–mart), plasebo ters çevirme aralığı, duyarlılık analizi, F1'in en büyük hataları |
 | `09_bolge_payi.py` | Depremden etkilenen 11 ilin faturalanan tüketim payı (EPDK 2022) |
 
-p değerleri (r + 1) / (n + 1) kuralıyla hesaplanır. Rastgelelik sabittir (seed 42); LightGBM 4.7.0 ile iki bağımsız çalıştırmada JSON çıktıları birebir aynı çıkmıştır.
+p değerleri (r + 1) / (n + 1) kuralıyla hesaplanır. Rastgelelik sabittir (seed 42); yukarıdaki test ortamında iki bağımsız çalıştırmada JSON çıktıları birebir aynı çıkmıştır.
 
 ## English summary
 
-Analysis code for the paper *Effect of Unusual Days on Türkiye's Hourly Electricity Consumption: A Counterfactual Analysis of the 6 February 2023 Earthquakes and Religious Holidays*. Data are not redistributed: download the hourly real-time consumption series (2023–2024) from the EPİAŞ Transparency Platform and the EPDK Electricity Market Sector Report 2022, place them under `veri/` as listed above, install `requirements.txt` and run the scripts in the order shown. Every number in the paper is read from `cikti/*.json`, and `kod/05_sayi_kontrol.py` checks them automatically.
+Analysis code for the paper *Effect of Unusual Days on Türkiye's Hourly Electricity Consumption: A Counterfactual Analysis of the 6 February 2023 Earthquakes and Religious Holidays*. Data are not redistributed: download the hourly real-time consumption series (2023–2024) from the EPİAŞ Transparency Platform and the EPDK Electricity Market Sector Report 2022, place them under `veri/` as listed above, install `requirements.txt` (tested on Linux x86-64 with Python 3.13) and run the scripts in the order shown. `kod/05_sayi_kontrol.py` uses tolerances (0.15 pp for percentages, 5 MWh for RMSE, 5 GWh for totals) to absorb small platform differences. Every number in the paper is read from `cikti/*.json`, and `kod/05_sayi_kontrol.py` checks them automatically.
 
 ## Lisans
 
